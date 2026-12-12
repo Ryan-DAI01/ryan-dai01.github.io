@@ -50,11 +50,11 @@
     "code": "https://github.com/Ryan-DAI01/UNLS-Net",
     "selected": {
       "order": 2,
-      "image": "assets/laser-stripe.svg",
-      "width": 400,
-      "height": 240,
-      "alt": "Illustration of laser stripe sensing on metal workpieces.",
-      "caption": "Laser stripe sensing for welding robots (illustration).",
+      "image": "assets/unls-net-results.png",
+      "width": 1477,
+      "height": 1056,
+      "alt": "Three welding scenes with input images, WFE-Net and UNLS-Net laser stripe predictions, and ground-truth masks.",
+      "caption": "Laser stripe segmentation in three welding scenes. Rows show the input, WFE-Net, UNLS-Net (ours), and ground truth. Insets highlight local differences.",
       "description": "UNLS-Net uses uncertainty estimates and nonlocal image features to segment laser stripes under bright welding interference."
     }
   },
