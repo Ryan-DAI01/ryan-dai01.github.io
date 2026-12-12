@@ -29,7 +29,7 @@
     "citations": 1,
     "url": "https://doi.org/10.1109/ISCAS66217.2026.11562096",
     "selected": {
-      "order": 2,
+      "order": 3,
       "image": "assets/visual-geometric-framework.png",
       "width": 4372,
       "height": 1477,
@@ -47,7 +47,16 @@
     "year": 2025,
     "citations": 12,
     "url": "https://ieeexplore.ieee.org/document/10909245",
-    "code": "https://github.com/Ryan-DAI01/UNLS-Net"
+    "code": "https://github.com/Ryan-DAI01/UNLS-Net",
+    "selected": {
+      "order": 2,
+      "image": "assets/laser-stripe.svg",
+      "width": 400,
+      "height": 240,
+      "alt": "Illustration of laser stripe sensing on metal workpieces.",
+      "caption": "Laser stripe sensing for welding robots (illustration).",
+      "description": "UNLS-Net uses uncertainty estimates and nonlocal image features to segment laser stripes under bright welding interference."
+    }
   },
   {
     "id": "edge-grasp",
@@ -63,7 +72,7 @@
       "Y Dai"
     ],
     "selected": {
-      "order": 3,
+      "order": 4,
       "image": "assets/edge-grasp-framework.png",
       "width": 2560,
       "height": 799,
