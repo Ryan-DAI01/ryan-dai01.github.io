@@ -34,7 +34,7 @@ Open http://127.0.0.1:4173.
 - Selected works: APeG, UNLS-Net, VG-Grasp, and E3GNet.
 - Search, year and first-author filters, ordering, links to citing papers, and formatted citation copying.
 - Google Scholar and email links.
-- A white academic layout, readable typography, responsive paper rows, and expandable original paper figures.
+- A pale blue profile background, readable typography, responsive paper rows, and expandable original paper figures.
 - No login, analytics, remote fonts, forms, or server-side data collection.
 
 Citation counts reflect the dated Google Scholar snapshot. All four selected works use original figures listed below.
@@ -66,9 +66,9 @@ Paper figures are stored locally without changing their content. Click a paper f
 
 ## Layout and readability
 
-The layout is inspired by https://jonbarron.info/: a centered white page, biography and portrait at the top, simple blue links, and vertical paper rows. The implementation uses semantic HTML and a responsive grid. No reference-site content or code is copied.
+The layout draws on https://jonbarron.info/ for its centered biography and portrait, simple blue links, and vertical paper rows. A CSS gradient and a small static SVG (`src/assets/depth-field.svg`) sit behind the profile. The pattern stays near the portrait on phones and is hidden in print.
 
-Introduction text is 19 px, paper titles 19 px, authors and descriptions 18 px, and paper metadata 17 px. On narrow screens the portrait moves above the biography and selected-work figures stack above their paper information. Search and sorting are visible above the list. The previous animated scene and decorative effects are no longer displayed or loaded.
+Introduction text is 19 px, paper titles 19 px, authors and descriptions 18 px, and paper metadata 17 px. On narrow screens the portrait moves above the biography and selected-work figures stack above their paper information. Search and sorting are visible above the list.
 
 All papers and selected works are rendered by the build, including author names and equal-contribution marks, so they remain readable without JavaScript. JavaScript enhances search, sorting, figure enlargement, and citation copying. There are no external font or JavaScript dependencies.
 
