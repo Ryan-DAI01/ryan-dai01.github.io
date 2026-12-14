@@ -10,7 +10,9 @@ const pubs = JSON.parse(readFileSync(path.join(root,'publications.json'),'utf8')
 const escape = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const authors = p => (p.displayAuthors || p.authors).split(', ').map(name => {
   const author = name === 'Y Dai' ? '<strong>Yixiang Dai</strong>' : escape(name.replace(/^([A-Z]) /, '$1. '));
-  return author + (p.equalContribution?.includes(name) ? '<sup class="equal-contribution" aria-label="Equal contribution">*</sup>' : '');
+  const equal = p.equalContribution?.includes(name) ? '<sup class="equal-contribution" aria-label="Equal contribution">*</sup>' : '';
+  const role = p.correspondingAuthors?.includes(name) ? ' <em>(corresponding author)</em>' : '';
+  return author + equal + role;
 }).join(', ');
 const external = ' target="_blank" rel="noopener noreferrer"';
 const venue = p => '<p class="venue"><em>'+escape(p.venue.replace(/^\d{4} /,''))+'</em>, <span class="paper-year">'+p.year+'</span></p>';

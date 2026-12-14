@@ -165,6 +165,7 @@
     "id": "mg-grasp",
     "title": "MG-Grasp: Metric-Scale Geometric 6-DoF Grasping Framework with Sparse RGB Observations",
     "authors": "K Wang, S Chen, C Jiang, S Shen, Y Dai, G Wang",
+    "correspondingAuthors": ["Y Dai"],
     "venue": "arXiv preprint arXiv:2603.16270",
     "short": "arXiv",
     "year": 2026,
