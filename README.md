@@ -14,7 +14,7 @@ This repository uses plain HTML, CSS, JavaScript, and SVG; there are no runtime 
 
 ## Update the website
 
-1. Edit `publications.json` for papers and the selected-work figures, descriptions, and order.
+1. Edit `publications.json` for papers, figures, and selected-work order. Store Scholar IDs as strings, using `scholarId` for the paper and `citesId` for its citing works. If Scholar lists no count, use `null` for `citations` and omit `citesId`. Set `scholarUpdated` in `site.config.json` to the snapshot date.
 2. Edit `src/index.template.html` for the introduction and contact details.
 3. Edit `src/styles.css` or `src/main.js` for appearance and interactions.
 4. Run `node build.mjs`, then commit and push the source and `docs/` changes.
@@ -31,13 +31,13 @@ Open http://127.0.0.1:4173.
 
 ## Content
 
-- Selected works: APeG, Visual Geometric 6-DoF Grasping, and E3GNet; plus the supplied 12-publication bibliography.
-- Search and year filters, publication ordering, and formatted citation copying.
+- Selected works: APeG, UNLS-Net, VG-Grasp, and E3GNet.
+- Search, year and first-author filters, ordering, links to citing papers, and formatted citation copying.
 - Google Scholar and email links.
 - A white academic layout, readable typography, responsive paper rows, and expandable original paper figures.
 - No login, analytics, remote fonts, forms, or server-side data collection.
 
-Publication metadata follows the supplied Google Scholar snapshot. Citation counts are dated November 2026 and are not live. All three selected works use original figures with sources listed below.
+Citation counts reflect the dated Google Scholar snapshot. All four selected works use original figures listed below.
 
 Research description sources:
 - https://chenthree.github.io/publication/2025-08-13-APeG
@@ -48,7 +48,7 @@ https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-gi
 
 ## Publication order and search visibility
 
-The order of records in publications.json is the default bibliography order: APeG, Visual Geometric, Uncertainty, and E3GNet lead, followed by related work; Charging Patterns is last. The equalContribution array marks Kaiqin Yang and Yixiang Dai in E3GNet, as confirmed in the paper. Visitors can also sort by year or citations. The built HTML contains all 12 papers without requiring JavaScript.
+The default view groups papers by year, newest first. Within a year, the order follows `publications.json`. The selected order and most-cited views are also available. The first-author filter includes the first listed author and authors marked in `equalContribution`. The build generates the complete list and its totals from the records.
 
 The homepage identifies Yixiang Dai using a consistent title, site name, and WebSite/Person/ProfilePage structured data. robots.txt permits crawling, and sitemap.xml includes the canonical homepage URL and its update date.
 
@@ -57,6 +57,7 @@ To request Google indexing, verify the URL-prefix property https://ryan-dai01.gi
 ## Figure sources
 
 - APeG framework: https://raw.githubusercontent.com/THU-VCLab/APeG/master/images/Framework.png
+- UNLS-Net welding robot photograph: Figure 1(b) of the manuscript.
 - VG-Grasp framework: supplied by Yixiang Dai, stored in src/assets/visual-geometric-framework.png.
 - E3GNet, Figure 1: https://arxiv.org/html/2410.22980v3/images/framework.png
 
@@ -67,9 +68,9 @@ Paper figures are stored locally without changing their content. Click a paper f
 
 The layout is inspired by https://jonbarron.info/: a centered white page, biography and portrait at the top, simple blue links, and vertical paper rows. The implementation uses semantic HTML and a responsive grid. No reference-site content or code is copied.
 
-Introduction text is 19 px, paper titles 19 px, authors and descriptions 18 px, and paper metadata 17 px. On narrow screens the portrait moves above the biography and selected-work figures stack above their paper information. Search and sorting are available in a collapsed disclosure. The previous animated scene and decorative effects are no longer displayed or loaded.
+Introduction text is 19 px, paper titles 19 px, authors and descriptions 18 px, and paper metadata 17 px. On narrow screens the portrait moves above the biography and selected-work figures stack above their paper information. Search and sorting are visible above the list. The previous animated scene and decorative effects are no longer displayed or loaded.
 
-All 12 papers and all three selected works are rendered by the build, including author names and equal-contribution marks, so they remain readable without JavaScript. JavaScript enhances search, sorting, figure enlargement, and citation copying. There are no external font or JavaScript dependencies.
+All papers and selected works are rendered by the build, including author names and equal-contribution marks, so they remain readable without JavaScript. JavaScript enhances search, sorting, figure enlargement, and citation copying. There are no external font or JavaScript dependencies.
 
 ## Profile
 

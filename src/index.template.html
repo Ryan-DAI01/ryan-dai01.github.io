@@ -38,7 +38,7 @@
   </section>
 
   <section id="research" class="research-section" aria-labelledby="research-title">
-    <div class="section-heading"><h2 id="research-title">Selected works</h2></div>
+    <div class="section-heading"><h2 id="research-title">Selected works</h2><a class="scholar-link" href="#publications">All publications ↓</a></div>
     <p class="section-note">Click a figure to enlarge. <span>* Equal contribution.</span></p>
     <div class="selected-works">{{SELECTED_WORKS}}</div>
   </section>
@@ -46,23 +46,23 @@
   <section id="publications" class="publications-section" aria-labelledby="publications-title">
     <div class="section-heading">
       <h2 id="publications-title">Publications</h2>
-      <a class="scholar-link" href="https://scholar.google.com/citations?user=QMw7WTEAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      <a class="scholar-link" href="https://scholar.google.com/citations?user=QMw7WTEAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">{{CITATION_TOTAL}} citations on Google Scholar ↗</a>
     </div>
-    <details id="publication-tools" class="publication-tools" hidden>
-      <summary>Search and sort</summary>
-      <form id="filters" class="filters" role="search" hidden>
-        <div class="filter-fields">
-          <label class="search-field"><span class="sr-only">Search publications</span><input id="publication-search" type="search" placeholder="Search publications…" autocomplete="off"></label>
-          <label><span class="sr-only">Publication year</span><select id="year-filter"><option value="all">All years</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option></select></label>
-          <label><span class="sr-only">Publication order</span><select id="publication-sort"><option value="featured">Selected order</option><option value="recent">Newest first</option><option value="cited">Most cited</option></select></label>
-        </div>
-      </form>
-    </details>
-    <p id="order-hint" class="order-hint" hidden></p>
-    <div class="list-summary"><p id="result-count" role="status" aria-live="polite">12 publications</p><p>* Equal contribution</p></div>
+    <form id="filters" class="filters" role="search" aria-label="Publications" hidden>
+      <div class="filter-fields">
+        <label class="search-field"><span class="sr-only">Search publications</span><input id="publication-search" type="search" placeholder="Search by title, author or venue" autocomplete="off"></label>
+        <label><span class="sr-only">Publication year</span><select id="year-filter"><option value="all">All years</option>{{YEAR_OPTIONS}}</select></label>
+        <label><span class="sr-only">Publication order</span><select id="publication-sort"><option value="recent">Newest first</option><option value="cited">Most cited</option><option value="featured">Selected order</option></select></label>
+      </div>
+      <div class="filter-options">
+        <label><input type="checkbox" id="first-author">First or co-first author only</label>
+        <button type="reset" class="link-button" id="reset-filters" hidden>Reset</button>
+      </div>
+    </form>
+    <div class="list-summary"><p id="result-count" role="status" aria-live="polite">{{PUBLICATION_COUNT}} publications</p><p>* Equal contribution</p></div>
     <div id="publication-list">{{PUBLICATIONS}}</div>
-    <div id="empty-state" class="empty-state" hidden><h3>No matching publications</h3><p>Try a different title, author, venue, or year.</p><button type="button" class="button" id="reset-filters">Clear filters</button></div>
-    <p class="publication-note">Citation counts are from the supplied Google Scholar snapshot (November 2026). <a href="https://scholar.google.com/citations?user=QMw7WTEAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Current counts on Google Scholar.</a></p>
+    <div id="empty-state" class="empty-state" hidden><h3>No matching publications</h3><p>Try a different search or reset the filters.</p></div>
+    <p class="publication-note">Citation counts from <a href="https://scholar.google.com/citations?user=QMw7WTEAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a> as of {{SCHOLAR_UPDATED}}.</p>
   </section>
   <footer class="site-footer">
     <p>© 2026 Yixiang Dai</p>

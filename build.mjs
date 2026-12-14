@@ -9,19 +9,28 @@ if(siteUrl.protocol !== 'https:' || siteUrl.pathname !== '/' || siteUrl.search |
 const pubs = JSON.parse(readFileSync(path.join(root,'publications.json'),'utf8'));
 const escape = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const authors = p => (p.displayAuthors || p.authors).split(', ').map(name => {
-  const author = name === 'Y Dai' ? '<strong>Yixiang Dai</strong>' : escape(name);
+  const author = name === 'Y Dai' ? '<strong>Yixiang Dai</strong>' : escape(name.replace(/^([A-Z]) /, '$1. '));
   return author + (p.equalContribution?.includes(name) ? '<sup class="equal-contribution" aria-label="Equal contribution">*</sup>' : '');
 }).join(', ');
 const external = ' target="_blank" rel="noopener noreferrer"';
 const venue = p => '<p class="venue"><em>'+escape(p.venue.replace(/^\d{4} /,''))+'</em>, <span class="paper-year">'+p.year+'</span></p>';
 const actions = p => '<div class="paper-actions"><a href="'+escape(p.url)+'"'+external+' aria-label="Read paper: '+escape(p.title)+'">paper</a>'+
   (p.code?'<a href="'+escape(p.code)+'"'+external+' aria-label="Source code for '+escape(p.title)+'">code</a>':'')+
+  (p.dataset?'<a href="'+escape(p.dataset)+'"'+external+' aria-label="Dataset for '+escape(p.title)+'">dataset</a>':'')+
   '<button type="button" class="cite-button link-button" data-cite="'+escape(p.id)+'" aria-label="Cite: '+escape(p.title)+'" hidden>cite</button></div>';
+function scholarLink(p) {
+  const url = p.citesId
+    ? 'https://scholar.google.com/scholar?hl=en&cites=' + p.citesId
+    : 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=QMw7WTEAAAAJ&citation_for_view=QMw7WTEAAAAJ:' + p.scholarId;
+  const context = p.citesId ? ' on Google Scholar' : '';
+  const label = p.citesId ? 'Cited by ' + p.citations : 'Google Scholar';
+  return `<a class="citation-count" href="${escape(url)}"${external} aria-label="${label}${context} for ${escape(p.title)}">${label}</a>`;
+}
 function paper(p) {
   return '<article class="publication-row" data-id="'+escape(p.id)+'" aria-labelledby="title-'+escape(p.id)+'">'+
     '<h3 id="title-'+escape(p.id)+'"><a href="'+escape(p.url)+'"'+external+'>'+escape(p.title)+'</a></h3>'+
     '<p class="authors">'+authors(p)+'</p>'+venue(p)+
-    '<div class="publication-bottom">'+actions(p)+'<span class="citation-count">'+p.citations+' '+(p.citations===1?'citation':'citations')+'</span></div></article>';
+    '<div class="publication-bottom">'+actions(p)+scholarLink(p)+'</div></article>';
 }
 function selectedWork(p) {
   const s = p.selected;
@@ -32,12 +41,23 @@ function selectedWork(p) {
     '<p class="authors">'+authors(p)+'</p>'+venue(p)+actions(p)+'<p class="paper-description">'+escape(s.description)+'</p></div></article>';
 }
 const selected = pubs.filter(p=>p.selected).sort((a,b)=>a.selected.order-b.selected.order);
-const html='<div class="publication-group publication-group-flat"><div>'+pubs.map(paper).join('')+'</div></div>';
+const years = [...new Set(pubs.map(p => p.year))].sort((a,b) => b-a);
+const html = years.map(year => {
+  const entries = pubs.filter(p => p.year === year).map(paper).join('\n');
+  return `<section class="publication-group" aria-labelledby="year-${year}"><h3 id="year-${year}">${year}</h3><div>${entries}</div></section>`;
+}).join('\n');
+const updated = new Date(config.scholarUpdated).toLocaleDateString('en-GB', {
+  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+});
 const out=path.join(root,'docs');
 mkdirSync(out,{recursive:true});
 let template=readFileSync(path.join(root,'src/index.template.html'),'utf8');
 template=template.replaceAll('{{SITE_URL}}',siteUrl.href)
   .replace('{{PUBLICATIONS}}',html)
+  .replace('{{PUBLICATION_COUNT}}',pubs.length)
+  .replace('{{CITATION_TOTAL}}',pubs.reduce((total, p) => total + (p.citations ?? 0), 0))
+  .replace('{{SCHOLAR_UPDATED}}',updated)
+  .replace('{{YEAR_OPTIONS}}',years.map(year => `<option>${year}</option>`).join(''))
   .replace('{{SELECTED_WORKS}}',selected.map(selectedWork).join(''))
   .replace('{{PUBLICATION_DATA}}',JSON.stringify(pubs).replace(/</g,'\\u003c'));
 const assetVersion = name => createHash('sha256').update(readFileSync(path.join(root,'src',name))).digest('hex').slice(0,12);

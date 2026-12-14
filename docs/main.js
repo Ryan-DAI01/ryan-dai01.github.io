@@ -4,69 +4,67 @@
   const byId = new Map(records.map(p => [p.id, p]));
   const rows = [...document.querySelectorAll('.publication-row')];
   const rowById = new Map(rows.map(row => [row.dataset.id, row]));
-  const byCitations = (a, b) => b.citations - a.citations || b.year - a.year || a.title.localeCompare(b.title);
-  function renderOrder() {
-    let sections;
-    if (sort.value === 'recent') {
-      sections = [...new Set(records.map(p => p.year))].sort((a,b) => b-a)
-        .map(y => ({key:'year-'+y, label:String(y), papers:records.filter(p => p.year===y).sort(byCitations)}));
-      orderHint.textContent = 'Ordered by publication year, newest first.';
-    } else if (sort.value === 'cited') {
-      sections = [{key:'cited', label:'Citations', papers:[...records].sort(byCitations)}];
-      orderHint.textContent = 'Ordered by citation count, highest first.';
-    } else {
-      sections = [{key:'selected', label:'', papers:records}];
-      orderHint.textContent = '';
-    }
-    orderHint.hidden = sort.value === 'featured';
-    const fragment = document.createDocumentFragment();
-    for (const group of sections) {
-      const section = document.createElement(group.label ? 'section' : 'div');
-      section.className = 'publication-group' + (group.label ? '' : ' publication-group-flat');
-      if (group.label) {
-        const heading = document.createElement('h3');
-        heading.id = 'publication-group-' + group.key;
-        heading.textContent = group.label;
-        section.setAttribute('aria-labelledby', heading.id);
-        section.appendChild(heading);
-      }
-      const list = document.createElement('div');
-      for (const p of group.papers) list.appendChild(rowById.get(p.id));
-      section.appendChild(list);
-      fragment.appendChild(section);
-    }
-    document.getElementById('publication-list').replaceChildren(fragment);
-  }
-
+  const list = document.getElementById('publication-list');
+  const yearGroups = [...list.children].map(section => ({
+    section, container: section.lastElementChild, rows: [...section.querySelectorAll('.publication-row')]
+  }));
+  const form = document.getElementById('filters');
   const search = document.getElementById('publication-search');
   const year = document.getElementById('year-filter');
   const sort = document.getElementById('publication-sort');
-  const orderHint = document.getElementById('order-hint');
+  const firstAuthor = document.getElementById('first-author');
+  const reset = document.getElementById('reset-filters');
   const count = document.getElementById('result-count');
-  document.getElementById('filters').hidden = false;
-  document.getElementById('publication-tools').hidden = false;
-  document.querySelectorAll('.cite-button').forEach(b => { b.hidden = false; });
+  const normalize = text => text.toLowerCase().replace(/[.‐‑–—-]/g, '');
+  const index = new Map(records.map(p => [p.id, {
+    first: p.authors.split(', ')[0] === 'Y Dai' || p.equalContribution?.includes('Y Dai'),
+    text: normalize([p.title, p.authors, p.displayAuthors, p.venue, p.short, p.year,
+      p.selected?.description, 'Yixiang Dai'].join(' '))
+  }]));
+
+  function renderOrder() {
+    if (sort.value === 'recent') {
+      for (const group of yearGroups) group.container.replaceChildren(...group.rows);
+      list.replaceChildren(...yearGroups.map(group => group.section));
+    } else {
+      const ordered = [...records];
+      if (sort.value === 'cited') {
+        ordered.sort((a, b) => (b.citations ?? -1) - (a.citations ?? -1));
+      }
+      list.replaceChildren(...ordered.map(p => rowById.get(p.id)));
+    }
+    filter();
+  }
+
   function filter() {
-    const query = search.value.trim().toLocaleLowerCase();
+    const terms = normalize(search.value).trim().split(/\s+/);
     let visible = 0;
     for (const row of rows) {
-      const p = byId.get(row.dataset.id);
-      const haystack = [p.title, p.authors, p.displayAuthors || '', p.venue, p.short, p.year, 'Yixiang Dai'].join(' ').toLocaleLowerCase();
-      const matches = (year.value === 'all' || String(p.year) === year.value) && haystack.includes(query);
-      row.hidden = !matches;
-      if (matches) visible++;
+      const paper = byId.get(row.dataset.id);
+      const item = index.get(paper.id);
+      row.hidden = (year.value !== 'all' && String(paper.year) !== year.value)
+        || (firstAuthor.checked && !item.first)
+        || !terms.every(term => item.text.includes(term));
+      if (!row.hidden) visible++;
     }
-    for (const group of document.querySelectorAll('.publication-group')) group.hidden = ![...group.querySelectorAll('.publication-row')].some(r => !r.hidden);
+    for (const group of yearGroups) group.section.hidden = !group.rows.some(row => !row.hidden);
     count.textContent = visible === records.length ? visible + ' publications' : visible + ' of ' + records.length + ' publications';
     document.getElementById('empty-state').hidden = visible > 0;
+    reset.hidden = !search.value && year.value === 'all' && !firstAuthor.checked && sort.value === 'recent';
   }
+
+  form.hidden = false;
+  document.querySelectorAll('.cite-button').forEach(b => { b.hidden = false; });
   search.addEventListener('input', filter);
   year.addEventListener('change', filter);
-  sort.addEventListener('change', () => { renderOrder(); filter(); });
-  document.getElementById('filters').addEventListener('submit', e => e.preventDefault());
-  document.getElementById('reset-filters').addEventListener('click', () => {
-    search.value = ''; year.value = 'all'; sort.value = 'featured'; renderOrder(); filter(); search.focus();
+  firstAuthor.addEventListener('change', filter);
+  sort.addEventListener('change', renderOrder);
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('reset', () => {
+    requestAnimationFrame(() => { renderOrder(); search.focus(); });
   });
+  renderOrder();
+
   const figureDialog = document.getElementById('figure-dialog');
   document.querySelectorAll('[data-figure]').forEach(link => link.addEventListener('click', event => {
     // Preserve open-in-new-tab gestures and the plain image link without JavaScript.
@@ -95,7 +93,8 @@
     const button = e.target.closest('.cite-button');
     if (!button) return;
     const p = byId.get(button.dataset.cite);
-    citationText.value = p.authors + ' (' + p.year + '). ' + p.title + '. ' + p.venue + '. ' + p.url;
+    const authors = p.authors.replace(/\b([A-Z]) (?=[A-Z])/g, '$1. ');
+    citationText.value = authors + ' (' + p.year + '). ' + p.title + '. ' + p.venue.replace(/^\d{4} /, '') + '. ' + p.url;
     copyStatus.textContent = '';
     dialog.showModal();
     document.getElementById('close-citation').focus();

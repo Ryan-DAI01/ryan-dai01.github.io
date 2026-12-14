@@ -3,10 +3,10 @@
     "id": "apeg",
     "title": "Active-perceptive language-oriented grasp policy for heavily cluttered scenes",
     "authors": "Y Dai, S Chen, K Yang, D Hu, P Xie, G Li, Y Shen, G Wang",
-    "venue": "IEEE Robotics and Automation Letters",
+    "venue": "IEEE Robotics and Automation Letters 10 (11), 11094–11101",
     "short": "RA-L",
     "year": 2025,
-    "citations": 7,
+    "citations": 9,
     "url": "https://ieeexplore.ieee.org/document/11146494/",
     "code": "https://github.com/THU-VCLab/APeG",
     "selected": {
@@ -17,7 +17,9 @@
       "alt": "APeG framework: semantic understanding and active viewpoint optimization feed a grasp-wise reinforcement learning policy.",
       "caption": "APeG framework — original figure from the authors’ project repository.",
       "description": "APeG combines language understanding, active viewpoint exploration, and reinforcement learning to grasp specified objects in heavily cluttered scenes."
-    }
+    },
+    "citesId": "7862453955768488120",
+    "scholarId": "Tyk-4Ss8FVUC"
   },
   {
     "id": "visual-geometric",
@@ -26,7 +28,7 @@
     "venue": "2026 IEEE International Symposium on Circuits and Systems (ISCAS), 3623–3627",
     "short": "ISCAS",
     "year": 2026,
-    "citations": 1,
+    "citations": 2,
     "url": "https://doi.org/10.1109/ISCAS66217.2026.11562096",
     "selected": {
       "order": 3,
@@ -35,8 +37,10 @@
       "height": 1477,
       "alt": "Camera-agnostic 3D reconstruction from multiple RGB views, followed by heatmap-driven 6-DoF grasp detection.",
       "caption": "Visual Geometric 6-DoF Grasping — original framework figure supplied by Yixiang Dai.",
-      "description": "A multi-view framework that connects sparse RGB observations with visual geometry for six-degree-of-freedom robotic grasping."
-    }
+      "description": "VG-Grasp reconstructs 3D geometry from a few RGB images to predict grasp poses without a depth sensor."
+    },
+    "citesId": "15012930647485904880",
+    "scholarId": "ufrVoPGSRksC"
   },
   {
     "id": "laser-stripe",
@@ -45,9 +49,8 @@
     "venue": "IEEE Transactions on Instrumentation and Measurement 74, 1–12",
     "short": "TIM",
     "year": 2025,
-    "citations": 12,
+    "citations": 13,
     "url": "https://ieeexplore.ieee.org/document/10909245",
-    "code": "https://github.com/Ryan-DAI01/UNLS-Net",
     "selected": {
       "order": 2,
       "image": "assets/unls-welding-robot.jpg",
@@ -56,16 +59,19 @@
       "alt": "A welding robot follows a vertical seam on a curved steel surface, with the welding arc visible above the chassis.",
       "caption": "The welding robot used to collect laser stripe images. Figure 1(b) of the UNLS-Net manuscript.",
       "description": "UNLS-Net uses uncertainty estimates and nonlocal image features to segment laser stripes under bright welding interference."
-    }
+    },
+    "citesId": "13310008212917213768",
+    "scholarId": "IjCSPb-OGe4C",
+    "dataset": "https://github.com/Ryan-DAI01/UNLS-Net"
   },
   {
     "id": "edge-grasp",
-    "title": "Efficient end-to-end 6-dof grasp detection framework for edge devices with hierarchical heatmaps and feature propagation",
+    "title": "Efficient end-to-end 6-DoF grasp detection framework for edge devices with hierarchical heatmaps and feature propagation",
     "authors": "K Yang, Y Dai, G Wang, S Chen",
     "venue": "2025 IEEE International Symposium on Circuits and Systems (ISCAS), 1–5",
     "short": "ISCAS",
     "year": 2025,
-    "citations": 4,
+    "citations": 8,
     "url": "https://arxiv.org/abs/2410.22980",
     "equalContribution": [
       "K Yang",
@@ -78,8 +84,32 @@
       "height": 799,
       "alt": "E3GNet framework showing hierarchical heatmaps, region feature propagation, and grasp generation.",
       "caption": "E3GNet framework — Figure 1 of the paper.",
-      "description": "Hierarchical heatmaps and region feature propagation support efficient, end-to-end grasp detection for deployment on edge devices."
-    }
+      "description": "E3GNet combines hierarchical heatmaps with region feature propagation to detect 6-DoF grasps in real time on edge devices."
+    },
+    "citesId": "5709744971869317278",
+    "scholarId": "Y0pCki6q_DkC"
+  },
+  {
+    "id": "ah-rrt",
+    "title": "AH-RRT: A Hierarchical RRT-Based Path Planning Framework for Cooperative Transport of Large Rigid Objects",
+    "authors": "M Yu, Y Dai, G Wang, Y Shen",
+    "venue": "2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 1101–1108",
+    "short": "IROS",
+    "year": 2026,
+    "url": "https://doi.org/10.1109/IROS61738.2026.11777056",
+    "citations": null,
+    "scholarId": "LkGwnXOMwfcC"
+  },
+  {
+    "id": "osr-grasp",
+    "title": "OSR-Grasp: One-shot 3D Grasp Pose Estimation via Reordering for Robotic Manipulation",
+    "authors": "D Hu, S Chen, Y Dai, H Yang, G Wang",
+    "venue": "2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 9691–9698",
+    "short": "IROS",
+    "year": 2026,
+    "url": "https://doi.org/10.1109/IROS61738.2026.11777297",
+    "citations": null,
+    "scholarId": "_FxGoFyzp5QC"
   },
   {
     "id": "joyai",
@@ -89,8 +119,10 @@
     "venue": "arXiv preprint arXiv:2604.20100",
     "short": "arXiv",
     "year": 2026,
-    "citations": 11,
-    "url": "https://arxiv.org/abs/2604.20100"
+    "citations": 13,
+    "url": "https://arxiv.org/abs/2604.20100",
+    "citesId": "13346586819557003306",
+    "scholarId": "WF5omc3nYNoC"
   },
   {
     "id": "gap-rl",
@@ -99,9 +131,11 @@
     "venue": "IEEE Robotics and Automation Letters 10 (1), 40–47",
     "short": "RA-L",
     "year": 2024,
-    "citations": 13,
+    "citations": 14,
     "url": "https://arxiv.org/abs/2410.03509",
-    "code": "https://github.com/THU-VCLab/GAP-RL"
+    "code": "https://github.com/THU-VCLab/GAP-RL",
+    "citesId": "11591300474813605177",
+    "scholarId": "2osOgNQ5qMEC"
   },
   {
     "id": "target-oriented",
@@ -111,7 +145,9 @@
     "short": "ECCV",
     "year": 2024,
     "citations": 10,
-    "url": "https://arxiv.org/abs/2408.11138"
+    "url": "https://arxiv.org/abs/2408.11138",
+    "citesId": "8664003875276055366",
+    "scholarId": "zYLM7Y9cAGgC"
   },
   {
     "id": "region-aware",
@@ -120,8 +156,10 @@
     "venue": "8th Annual Conference on Robot Learning",
     "short": "CoRL",
     "year": 2024,
-    "citations": 8,
-    "url": "https://arxiv.org/abs/2406.01767"
+    "citations": 10,
+    "url": "https://arxiv.org/abs/2406.01767",
+    "citesId": "14226168013788336808",
+    "scholarId": "9yKSN-GCB0IC"
   },
   {
     "id": "mg-grasp",
@@ -130,8 +168,10 @@
     "venue": "arXiv preprint arXiv:2603.16270",
     "short": "arXiv",
     "year": 2026,
-    "citations": 2,
-    "url": "https://arxiv.org/abs/2603.16270"
+    "citations": 3,
+    "url": "https://arxiv.org/abs/2603.16270",
+    "citesId": "6004563732511581022",
+    "scholarId": "eQOLeE2rZwMC"
   },
   {
     "id": "ditr",
@@ -140,19 +180,23 @@
     "venue": "IEEE Transactions on Circuits and Systems for Video Technology 35 (1), 394–404",
     "short": "TCSVT",
     "year": 2024,
-    "citations": 27,
-    "url": "https://arxiv.org/abs/2410.08567"
+    "citations": 28,
+    "url": "https://arxiv.org/abs/2410.08567",
+    "citesId": "2756858224783049232",
+    "scholarId": "u-x6o8ySG0sC"
   },
   {
     "id": "watersplat",
     "title": "WaterSplat-SLAM: Photorealistic Monocular SLAM in Underwater Environment",
     "authors": "K Wang, S Zou, C Jiang, Y Dai, S Chen, S Shen, G Wang",
-    "venue": "IEEE Robotics and Automation Letters",
+    "venue": "IEEE Robotics and Automation Letters 11 (5), 5614–5621",
     "short": "RA-L",
     "year": 2026,
     "citations": 4,
     "url": "https://arxiv.org/abs/2604.04642",
-    "code": "https://github.com/THU-VCLab/WaterSplat-SLAM"
+    "code": "https://github.com/THU-VCLab/WaterSplat-SLAM",
+    "citesId": "10555389783397006096",
+    "scholarId": "YsMSGLbcyi4C"
   },
   {
     "id": "charging",
@@ -162,6 +206,8 @@
     "short": "J. Cleaner Prod.",
     "year": 2023,
     "citations": 16,
-    "url": "https://doi.org/10.1016/j.jclepro.2023.138847"
+    "url": "https://doi.org/10.1016/j.jclepro.2023.138847",
+    "citesId": "8046977144765931058",
+    "scholarId": "u5HHmVD_uO8C"
   }
 ]
